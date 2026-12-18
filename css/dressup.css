@@ -1,0 +1,607 @@
+/* DressUp Design System - 3D Glass Minimalism + Soft Pastel Editorial Palette */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  /* Layer 1: Primitives & Layer 2: Semantic Tokens */
+  --du-canvas: #FFF9F5;        /* Trắng kem Warm Cream */
+  --du-card: rgba(255, 255, 255, 0.68);
+  --du-card-strong: rgba(255, 255, 255, 0.82);
+  --du-well: rgba(255, 249, 245, 0.56);
+  --du-plum: #514B5C;          /* Xám tím đậm Muted Plum (Màu chữ chính) */
+  --du-plum-deep: #3E3847;     /* High-contrast Plum ink on pastel fills */
+  --du-plum-muted: #686175;    /* Secondary Plum gray */
+  --du-pink: #EFA8B8;          /* Hồng pastel Soft Pink (Màu chủ đạo 1) */
+  --du-pink-hover: #E693A7;
+  --du-pink-soft: rgba(239, 168, 184, 0.24);
+  --du-pink-text: #9E435E;     /* Readable rose-plum accent on light surface */
+  --du-lavender: #C7B8E5;      /* Tím lavender Pastel Lavender (Màu chủ đạo 2) */
+  --du-lavender-soft: rgba(199, 184, 229, 0.26);
+  --du-lavender-text: #6D5698; /* Readable lavender-plum on light surface */
+  --du-mint: #B9DDCE;          /* Xanh bạc hà Pastel Mint (Màu điểm nhấn phụ) */
+  --du-mint-soft: rgba(185, 221, 206, 0.35);
+  --du-mint-text: #2C5E4F;     /* Readable mint-forest on Mint/Cream surfaces */
+  --du-border: rgba(233, 228, 238, 0.85);
+  --du-glass-border: rgba(255, 255, 255, 0.82);
+  --du-glass-border-bottom: rgba(81, 75, 92, 0.08);
+  --du-shadow:
+    0 12px 30px -12px rgba(81, 75, 92, 0.13),
+    0 2px 6px -1px rgba(81, 75, 92, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(199, 184, 229, 0.14);
+  --du-shadow-hover:
+    0 22px 44px -14px rgba(81, 75, 92, 0.18),
+    0 6px 14px -3px rgba(199, 184, 229, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 10px rgba(239, 168, 184, 0.18);
+  --du-shadow-well:
+    inset 0 2px 6px rgba(81, 75, 92, 0.055),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  --du-radius-sm: 14px;
+  --du-radius-md: 20px;
+  --du-radius-lg: 26px;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--du-canvas);
+  color: var(--du-plum);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  overflow-x: clip;
+  caret-color: var(--du-pink-text);
+  position: relative;
+}
+
+/* Soft ambient pastel light field so frosted 3D glass surfaces naturally refract depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 480px at 8% 10%, rgba(239, 168, 184, 0.20) 0%, transparent 70%),
+    radial-gradient(620px 500px at 90% 16%, rgba(199, 184, 229, 0.22) 0%, transparent 72%),
+    radial-gradient(580px 460px at 78% 58%, rgba(185, 221, 206, 0.22) 0%, transparent 72%),
+    radial-gradient(560px 460px at 14% 78%, rgba(239, 168, 184, 0.14) 0%, transparent 72%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.du-nav-link {
+  border: 1px solid transparent;
+}
+.du-nav-link.is-active {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--du-glass-border);
+  color: var(--du-pink-text);
+  box-shadow:
+    0 4px 12px -4px rgba(81, 75, 92, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+h1, h2, h3, h4, .font-display, .btn-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--du-lavender);
+  color: var(--du-plum-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--du-plum);
+  outline-offset: 2px;
+}
+
+/* 3D Frosted Glass Cards, Panels, Wells & Tactile Pill Controls */
+.du-glass-header {
+  background: rgba(255, 249, 245, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 24px -12px rgba(81, 75, 92, 0.12),
+    inset 0 -1px 0 rgba(233, 228, 238, 0.75);
+}
+
+.du-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--du-glass-border);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  border-radius: var(--du-radius-md);
+  box-shadow: var(--du-shadow);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease,
+              background 200ms ease;
+}
+
+.du-card-interactive {
+  transform-style: preserve-3d;
+}
+
+.du-card-interactive:hover {
+  transform: perspective(900px) translateY(-4px) rotateX(1.2deg);
+  box-shadow: var(--du-shadow-hover);
+  border-color: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+}
+
+.du-glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 249, 245, 0.54) 100%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--du-glass-border);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  border-radius: var(--du-radius-lg);
+  box-shadow: var(--du-shadow);
+}
+
+.du-glass-well {
+  background: var(--du-well);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(233, 228, 238, 0.8);
+  box-shadow: var(--du-shadow-well);
+}
+
+.du-glass-pill {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 20px -8px rgba(81, 75, 92, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.du-glass-modal {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 245, 0.86) 100%);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 60px -16px rgba(62, 56, 71, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+
+.du-glass-dark {
+  background: linear-gradient(145deg, rgba(81, 75, 92, 0.92) 0%, rgba(62, 56, 71, 0.88) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 48px -16px rgba(62, 56, 71, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.du-glass-dark-tile {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 10px 22px -10px rgba(24, 20, 32, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+.du-glass-dark-tile:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Primary CTA: Sculpted 3D Pink Glass Pill + Muted Plum ink (#3E3847) for WCAG AA readability */
+.du-btn-primary {
+  background: linear-gradient(180deg, rgba(245, 182, 196, 0.96) 0%, rgba(235, 157, 175, 0.98) 100%);
+  color: var(--du-plum-deep);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom-color: rgba(212, 128, 148, 0.85);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: var(--du-radius-sm);
+  box-shadow:
+    0 8px 20px -6px rgba(239, 168, 184, 0.58),
+    0 2px 5px rgba(81, 75, 92, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 4px rgba(158, 67, 94, 0.10);
+  transition: background 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+.du-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(242, 169, 186, 0.98) 0%, rgba(228, 141, 162, 1) 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 24px -6px rgba(239, 168, 184, 0.68),
+    0 4px 8px rgba(81, 75, 92, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+}
+.du-btn-primary:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+.du-btn-secondary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--du-plum);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--du-radius-sm);
+  box-shadow:
+    0 6px 16px -8px rgba(81, 75, 92, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  transition: background 180ms ease, border-color 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+.du-btn-secondary:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 246, 251, 0.84) 100%);
+  border-color: rgba(199, 184, 229, 0.85);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px -8px rgba(81, 75, 92, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+}
+.du-btn-secondary:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+/* =================================================== */
+/* ANATOMICAL 500x1000 MANNEQUIN LAYER STAGE (DOCX 1.2)*/
+/* =================================================== */
+.mannequin-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 2;
+  margin-left: auto;
+  margin-right: auto;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 249, 245, 0.62) 64%, rgba(199, 184, 229, 0.18) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(233, 228, 238, 0.95);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.9),
+    inset 0 -8px 20px rgba(199, 184, 229, 0.14),
+    0 12px 26px -14px rgba(81, 75, 92, 0.16);
+  overflow: hidden;
+  user-select: none;
+}
+
+.mannequin-stage.mannequin-hero-mini {
+  max-width: 320px;
+}
+
+/* Frameless transparent Hero stage blending directly into Warm Cream canvas */
+.mannequin-stage.is-hero-frameless {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Base Layer 1 (Boutique Tailor Dress Form Stand SVG) */
+.layer-mannequin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.mannequin-stage.is-flatlay .layer-mannequin {
+  opacity: 0;
+}
+
+.garment-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  object-fit: contain;
+  object-position: center top;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 14px rgba(81, 75, 92, 0.14));
+}
+
+/* Layer 2 (z-20 resting cleanly on floor pedestal behind pants/skirts z-30 per DOCX 1.2) */
+.layer-shoes,
+.layer-boots,
+.layer-shoe-left,
+.layer-shoe-right {
+  object-position: center bottom;
+}
+.layer-shoes {
+  z-index: 20;
+  top: 84.5%;
+  height: 11.2%;
+  width: 38%;
+}
+.mannequin-stage.is-flatlay .layer-shoes {
+  left: 24%;
+  top: 76%;
+  height: 17%;
+  width: 32%;
+}
+.layer-boots {
+  z-index: 20;
+  top: 66%;
+  height: 29.5%;
+  width: 32%;
+}
+.mannequin-stage.is-flatlay .layer-boots {
+  left: 22%;
+  top: 64%;
+  height: 31%;
+  width: 30%;
+}
+.layer-shoe-left {
+  z-index: 20;
+  top: 85.2%;
+  left: 41.5%;
+  height: 10.5%;
+  width: 16%;
+  transform: translateX(-50%) scaleX(-1);
+}
+.layer-shoe-right {
+  z-index: 20;
+  top: 85.2%;
+  left: 58.5%;
+  height: 10.5%;
+  width: 16%;
+  transform: translateX(-50%);
+}
+.mannequin-stage.is-flatlay .layer-shoe-left {
+  left: 19%;
+  top: 79%;
+  width: 16%;
+}
+.mannequin-stage.is-flatlay .layer-shoe-right {
+  left: 34%;
+  top: 79%;
+  width: 16%;
+}
+
+/* Layer 3 (z-30): Pants / Skirts anchored cleanly at natural Dress Form waist */
+.layer-long-pants {
+  z-index: 30;
+  top: 34.4%;
+  height: 52.5%;
+  width: 40%;
+}
+.layer-capri-pants {
+  z-index: 30;
+  top: 34.4%;
+  height: 32%;
+  width: 38%;
+}
+.layer-short-pants {
+  z-index: 30;
+  top: 34.4%;
+  height: 18%;
+  width: 35%;
+}
+.layer-short-skirt {
+  z-index: 30;
+  top: 33.8%;
+  height: 20%;
+  width: 35%;
+}
+.layer-long-skirt {
+  z-index: 30;
+  top: 33.8%;
+  height: 44%;
+  width: 44%;
+}
+
+/* Layer 4 (z-40): Tops AO_ (including Croptops / Tanks) & Dresses VA_ */
+.layer-top {
+  z-index: 40;
+  top: 16.0%;
+  height: 26%;
+  width: 48%;
+}
+.layer-dress {
+  z-index: 40;
+  top: 15.8%;
+  height: 52%;
+  width: 44%;
+}
+
+/* Layer 5 (z-50): Outerwear AK_ draped cleanly over shoulders & inner top */
+.layer-outer {
+  z-index: 50;
+  top: 14.8%;
+  height: 30%;
+  width: 56%;
+}
+
+/* Layer 6 (z-60): Companion Style Accessories PK_ arranged cleanly around stand */
+.layer-acc-hat {
+  z-index: 60;
+  left: 21%;
+  top: 8%;
+  height: 10.5%;
+  width: 23%;
+}
+.layer-acc-glasses {
+  z-index: 60;
+  left: 79%;
+  top: 11%;
+  height: 7%;
+  width: 21%;
+}
+.layer-acc-necklace {
+  z-index: 60;
+  top: 15.4%;
+  height: 7%;
+  width: 11%;
+}
+.layer-acc-belt {
+  z-index: 60;
+  left: 79%;
+  top: 39%;
+  height: 10%;
+  width: 18%;
+}
+.layer-acc-bag {
+  z-index: 60;
+  left: 79%;
+  top: 46%;
+  height: 19%;
+  width: 24%;
+}
+.layer-acc-backpack {
+  z-index: 60;
+  left: 80%;
+  top: 23%;
+  height: 22%;
+  width: 24%;
+}
+
+/* Garment card image container (Recessed 3D Frosted Glass Showcase) */
+.wardrobe-thumb-box {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 249, 245, 0.52) 72%, rgba(233, 228, 238, 0.25) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 -10px 18px -12px rgba(81, 75, 92, 0.08);
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EFF6;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6CFE0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B7AEC4;
+}
+
+/* Toast Notification Stack & Page Tab Transition */
+.du-page-enter {
+  animation: pageTabEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pageTabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.du-toast-enter {
+  animation: toastSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile slide-up drawer state & touch-target floor */
+@media (max-width: 1023px) {
+  .mobile-tray-collapsed {
+    max-height: 86px;
+    overflow: hidden;
+  }
+  .mobile-tray-expanded {
+    max-height: 460px;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .du-touch-control,
+  footer a,
+  footer button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #tab-btn-items,
+  #tab-btn-outfits,
+  #tab-btn-shop {
+    min-height: 42px;
+  }
+  #mannequin-builder-panel [id^="mq-"] {
+    min-height: 40px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #wardrobe-category-pills > button,
+  #sug-gender-tags > button,
+  #sug-weather-tags > button,
+  #sug-occasion-tags > button,
+  #sug-style-tags > button {
+    min-height: 42px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .du-toast-enter,
+  .du-page-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .du-card,
+  .du-card-interactive:hover,
+  .du-glass-dark-tile,
+  .du-btn-primary,
+  .du-btn-secondary,
+  .garment-layer {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

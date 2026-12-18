@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DressUp - Tủ Đồ Điện Tử & Phối Đồ Trực Tuyến | Your clothes, your style</title>
+  <meta name="description" content="DressUp hỗ trợ học sinh, sinh viên quản lý tủ đồ điện tử, phối đồ trực tuyến trên hình nộm, gợi ý outfit theo thời tiết & trao đổi quần áo." />
+  <link rel="icon" type="image/png" href="./assets/dressup/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/dressup/logo-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            duCanvas: '#FFF9F5',
+            duPlum: '#514B5C',
+            duPink: '#EFA8B8',
+            duLavender: '#C7B8E5',
+            duMint: '#B9DDCE',
+            duBorder: '#E9E4EE'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./css/dressup.css?v=21" />
+</head>
+<body class="bg-[#FFF9F5] text-[#514B5C] antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- TOP NAVIGATION BAR (3D Frosted Glass Header)              -->
+  <!-- ========================================================= -->
+  <header class="du-glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] sm:h-20 flex items-center justify-between gap-2.5">
+      <!-- Left: Official DressUp Horizontal Logo -->
+      <a href="#studio" class="flex items-center shrink-0 group focus:outline-none" aria-label="DressUp Tủ đồ">
+        <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-12 sm:h-14 lg:h-[60px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]" />
+      </a>
+
+      <!-- Center: Concise Single-Line Desktop Navigation (Page Tabs) -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs xl:text-sm font-semibold whitespace-nowrap" aria-label="Điều hướng chính">
+        <a href="#studio" data-nav-section="studio" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-nav-link is-active px-3 xl:px-4 py-2 rounded-xl text-[#514B5C] hover:bg-white/75 hover:text-[#9E435E] transition">Tủ đồ</a>
+        <a href="#market" data-nav-section="market" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Chợ đồ</a>
+        <a href="#community" data-nav-section="community" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">Cộng đồng</a>
+        <a href="#about-us" data-nav-section="about-us" class="du-nav-link px-3 xl:px-4 py-2 rounded-xl text-[#686175] hover:bg-white/75 hover:text-[#9E435E] transition">About us</a>
+      </nav>
+
+      <!-- Right: Quick Search + Account/Sign In -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="DressUpApp.focusSearch()" title="Tìm món đồ" aria-label="Tìm món đồ" class="du-glass-pill w-11 h-11 lg:w-10 lg:h-10 inline-flex items-center justify-center rounded-xl text-[#514B5C] hover:border-[#EFA8B8] hover:text-[#9E435E] transition">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+
+        <button id="header-account-btn" onclick="DressUpApp.openAccountOrAuth()" class="du-glass-pill min-h-[44px] lg:min-h-[40px] flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#514B5C] hover:border-[#EFA8B8] transition text-xs sm:text-sm font-semibold">
+          <i data-lucide="user" class="w-4 h-4 text-[#9E435E]"></i>
+          <span id="header-account-label">Đăng nhập</span>
+        </button>
+
+        <button id="mobile-menu-toggle" onclick="DressUpApp.toggleMobileMenu()" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="du-glass-pill lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-[#514B5C]">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Navigation Dropdown -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-white/70 bg-white/85 backdrop-blur-xl px-4 py-3 space-y-1 text-sm font-semibold text-[#514B5C]">
+      <a href="#studio" onclick="DressUpApp.switchWorkspaceTab('items'); DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Tủ đồ</a>
+      <a href="#market" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Chợ đồ DressUp</a>
+      <a href="#community" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">Đánh giá & Hoạt động</a>
+      <a href="#about-us" onclick="DressUpApp.toggleMobileMenu(false)" class="du-touch-control w-full justify-start px-3 py-2.5 rounded-xl hover:bg-[#FFF9F5]">About us</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ========================================================= -->
+    <!-- 1. TỦ ĐỒ (3 SECTIONS: HERO + WORKSPACE + SUGGESTIONS)     -->
+    <!-- ========================================================= -->
+    <section id="studio" data-page-section="true" class="pt-8 pb-12 lg:pt-10 lg:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14 lg:space-y-16">
+
+        <!-- SECTION 1: HERO & LIVE LOOKBOOK PREVIEW -->
+        <div id="home" class="scroll-mt-24 pb-10 lg:pb-12 border-b border-[#E9E4EE]/80">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-7 space-y-5">
+              <p class="text-xs font-display font-bold tracking-[0.14em] uppercase text-[#9E435E]">
+                Your Digital Wardrobe
+              </p>
+
+              <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#514B5C] leading-[1.12]">
+                Your clothes, <span class="text-[#9E435E] decoration-[#EFA8B8] underline decoration-4 underline-offset-8">your style</span>
+              </h1>
+
+              <p class="text-[15px] sm:text-base text-[#686175] leading-relaxed max-w-2xl">
+                Tủ đồ đã đầy nhưng sáng nào cũng không biết mặc gì? DressUp giúp bạn kết hợp những món đồ sẵn có thành outfit phù hợp chỉ trong vài thao tác. Tiết kiệm thời gian chọn đồ, hạn chế mua sắm không cần thiết và thoải mái khám phá phong cách của riêng mình.
+              </p>
+
+              <!-- Hero CTAs -->
+              <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-btn-primary px-6 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  Bắt đầu phối đồ
+                </a>
+                <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('outfits')" class="du-btn-secondary px-5 py-3.5 min-h-[46px] inline-flex items-center justify-center gap-2">
+                  <i data-lucide="book-open" class="w-4 h-4 text-[#6D5698]"></i>
+                  Xem 15 Lookbook mẫu
+                </a>
+                <a href="#market" class="du-glass-pill px-4 py-3 min-h-[46px] rounded-xl bg-[#B9DDCE]/50 hover:bg-[#B9DDCE]/75 border-[#B9DDCE]/90 text-sm font-semibold text-[#2C5E4F] inline-flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="repeat" class="w-4 h-4"></i>
+                  Chợ đồ DressUp
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Interactive Live Lookbook Preview (Seamless Frameless Editorial Integration) -->
+            <div class="lg:col-span-5 relative flex flex-col items-center">
+              <!-- Soft pastel ambient radial backdrop (no boxy borders) -->
+              <div class="pointer-events-none absolute inset-x-4 top-8 bottom-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(239,168,184,0.20)_0%,rgba(199,184,229,0.16)_46%,transparent_74%)] blur-2xl" aria-hidden="true"></div>
+
+              <div class="relative z-10 w-full max-w-[420px] flex flex-col items-center">
+                <!-- Floating Top Controls -->
+                <div class="w-full flex items-center justify-between gap-3 mb-1.5 px-1">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-display font-semibold uppercase tracking-[0.12em] text-[#686175] tabular-nums" id="hero-lookbook-badge">Lookbook 01 / 15</div>
+                    <h2 class="font-display text-xs sm:text-sm font-bold text-[#514B5C] mt-0.5 truncate" id="hero-lookbook-title">Nữ - Đi học, trời nóng (Năng động)</h2>
+                  </div>
+                  <button onclick="DressUpApp.cycleHeroLookbook()" class="du-btn-secondary px-3.5 py-2 min-h-[40px] text-xs inline-flex items-center gap-1.5 shadow-sm shrink-0" title="Đổi set Lookbook">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#9E435E]"></i>
+                    Đổi bộ
+                  </button>
+                </div>
+
+                <!-- Seamless Transparent Mannequin Stage Directly on Hero Canvas -->
+                <div id="hero-mannequin-stage" class="mannequin-stage mannequin-hero-mini is-hero-frameless" style="max-width: 265px;">
+                  <!-- Populated dynamically with SVG base + layered transparent cutouts -->
+                </div>
+
+                <!-- Floating Bottom Action Pill -->
+                <div class="du-glass-pill w-full mt-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 rounded-2xl sm:rounded-full">
+                  <div class="text-xs text-[#686175] min-w-0 flex-1 line-clamp-1" id="hero-lookbook-items" title="">Áo thun + Quần ống suông + Sneaker</div>
+                  <button onclick="DressUpApp.loadHeroLookbookIntoStudio()" class="du-touch-control text-xs font-display font-bold text-[#9E435E] hover:underline shrink-0 inline-flex items-center gap-1 px-1">
+                    Thử lên tủ đồ <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: OUTFIT SUGGESTIONS ENGINE -->
+        <div id="suggestions" class="scroll-mt-24">
+          <div class="max-w-3xl mb-8">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Phần 2 - Động cơ phối đồ 4 bước - Quy tắc 10 màu</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Outfit dành cho bạn</h2>
+            <p class="text-sm text-[#686175] mt-1.5">Hôm nay mặc gì nhỉ? Để DressUp gợi ý cho bạn nhé! Chọn thời tiết, dịp sử dụng và phong cách bên dưới để hệ thống lọc & ghép bộ đồ hài hòa nhất từ tủ đồ của bạn.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Tag Vibe Đồ Controls -->
+            <div class="lg:col-span-6 du-glass-panel p-5 sm:p-6 space-y-5">
+              <h3 class="font-display text-base font-bold text-[#514B5C] flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#9E435E]"></i>
+                Tag vibe đồ & Hoàn cảnh thực tế
+              </h3>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Giới tính</label>
+                <div class="flex flex-wrap gap-2" id="sug-gender-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Thời tiết / Mùa (Điều kiện ưu tiên 1)</label>
+                <div class="flex flex-wrap gap-2" id="sug-weather-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Dịp sử dụng (Điều kiện ưu tiên 2)</label>
+                <div class="flex flex-wrap gap-2" id="sug-occasion-tags"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#686175] mb-2">Chọn phong cách (Ma trận tương đồng)</label>
+                <div class="flex flex-wrap gap-2" id="sug-style-tags"></div>
+              </div>
+
+              <div class="du-glass-well rounded-2xl p-4 space-y-2">
+                <div class="text-xs font-bold text-[#514B5C]">Bộ lọc thông minh đang áp dụng:</div>
+                <p class="text-xs text-[#686175] leading-relaxed" id="sug-rule-explanation"></p>
+              </div>
+            </div>
+
+            <!-- Right: Live Suggested Outfit Mannequin -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="du-glass-panel p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-[0.1em] text-[#2C5E4F] tabular-nums" id="sug-index-label">Gợi ý 1 / 5</span>
+                    <h3 class="font-display text-lg font-bold text-[#514B5C] mt-0.5" id="sug-outfit-headline">Bộ phối gợi ý chuẩn</h3>
+                  </div>
+                  <button onclick="DressUpApp.cycleSuggestion()" class="du-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5" title="Đổi gợi ý khác">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    Chọn lại gợi ý khác
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div class="sm:col-span-6">
+                    <div id="sug-mannequin-stage" class="mannequin-stage mannequin-hero-mini"></div>
+                  </div>
+                  <div class="sm:col-span-6 space-y-3">
+                    <div id="sug-outfit-breakdown" class="space-y-2"></div>
+                    <div id="sug-harmony-badges" class="space-y-1.5 pt-2 border-t border-[#E9E4EE]"></div>
+                    <div class="flex flex-col gap-2 pt-2">
+                      <button onclick="DressUpApp.applySuggestionToStudio()" class="du-btn-secondary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#9E435E]"></i>
+                        Đổi món khác trong Thử đồ
+                      </button>
+                      <button onclick="DressUpApp.saveSuggestedOutfit()" class="du-btn-primary w-full py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                        Lưu outfit yêu thích
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Auto Shopping Suggestions Box -->
+              <div id="sug-shopping-box" class="du-card p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-display font-bold uppercase tracking-wider text-[#9E435E]">Gợi ý mua sắm bù đắp</span>
+                    <p class="text-xs text-[#686175] mt-0.5" id="sug-shopping-reason">Sản phẩm gợi ý đồng bộ màu sắc & phong cách giúp outfit hoàn hảo hơn.</p>
+                  </div>
+                  <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('shop')" class="text-xs font-bold text-[#514B5C] hover:text-[#9E435E] shrink-0">Xem tất cả →</a>
+                </div>
+                <div id="sug-shopping-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: WARDROBE WORKSPACE & MANNEQUIN STUDIO -->
+        <div id="studio-wardrobe" class="scroll-mt-24 pt-12 lg:pt-14 border-t border-[#E9E4EE]/80">
+          <!-- Section Header + Sub-nav Tabs (Items | Outfits | Shop) -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Phần 3 - Không gian phối đồ tương tác</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1" id="studio-main-heading">Tủ đồ của tôi</h2>
+            </div>
+
+            <!-- Items | Outfits | Shop Tabs (3D Frosted Glass Track) -->
+            <div class="du-glass-well inline-flex p-1.5 rounded-2xl self-start md:self-auto whitespace-nowrap" role="tablist">
+              <button id="tab-btn-items" onclick="DressUpApp.switchWorkspaceTab('items')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition bg-[#514B5C] text-[#FFF9F5] shadow-sm">
+                Items <span class="hidden sm:inline font-normal opacity-80">• Tủ đồ</span>
+              </button>
+              <button id="tab-btn-outfits" onclick="DressUpApp.switchWorkspaceTab('outfits')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
+                Outfits <span class="hidden sm:inline font-normal opacity-80">• Đã lưu & Lookbook</span>
+              </button>
+              <button id="tab-btn-shop" onclick="DressUpApp.switchWorkspaceTab('shop')" role="tab" class="min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition text-[#686175] hover:text-[#514B5C]">
+                Shop <span class="hidden sm:inline font-normal opacity-80">• Mua sắm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SPLIT LAYOUT -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT PANEL -->
+            <div class="md:col-span-7 space-y-4">
+
+              <!-- TAB A: ITEMS (Tủ đồ của tôi) -->
+              <div id="workspace-panel-items" class="space-y-4">
+                <div class="flex flex-wrap items-center gap-1.5" id="wardrobe-category-pills">
+                  <!-- Dynamically rendered icon pills -->
+                </div>
+
+                <!-- Search Bar + Filter + Shuffle Button -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-[#686175] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="wardrobe-search-input" type="text" placeholder="Tìm món đồ bạn đang muốn phối..." oninput="DressUpApp.handleWardrobeFilter()" class="du-glass-pill w-full min-h-[44px] sm:min-h-[40px] pl-10 pr-4 py-2.5 rounded-xl text-sm text-[#514B5C] placeholder:text-[#8E869B] focus:border-[#EFA8B8] focus:outline-none" />
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <select id="wardrobe-gender-filter" onchange="DressUpApp.handleWardrobeFilter()" aria-label="Lọc giới tính" class="du-glass-pill flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none">
+                      <option value="Tất cả">Tất cả giới tính</option>
+                      <option value="Nữ">Đồ Nữ</option>
+                      <option value="Nam">Đồ Nam</option>
+                      <option value="Unisex">Unisex</option>
+                    </select>
+
+                    <button onclick="DressUpApp.randomizeOutfit()" title="Phối ngẫu nhiên" class="du-btn-secondary min-h-[44px] sm:min-h-[40px] px-3.5 py-2 inline-flex items-center gap-1.5 shrink-0">
+                      <i data-lucide="shuffle" class="w-4 h-4 text-[#9E435E]"></i>
+                      <span class="text-xs font-bold">Phối ngẫu nhiên</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Action Bar (+ Thêm vào tủ đồ) -->
+                <div class="du-glass-pill flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl">
+                  <span class="text-xs text-[#686175] font-medium tabular-nums" id="wardrobe-result-count">Đang hiển thị 65 món đồ</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="DressUpApp.openItemModal()" class="du-btn-primary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      Thêm vào tủ đồ
+                    </button>
+                    <button onclick="DressUpApp.scrollToMannequin()" class="du-btn-secondary min-h-[40px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5 md:hidden">
+                      <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                      Thử đồ
+                    </button>
+                  </div>
+                </div>
+
+                <div id="wardrobe-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 md:max-h-[1180px] md:overflow-y-auto md:pr-1.5 pb-1">
+                  <!-- Populated by dressup_app.js -->
+                </div>
+                <div id="wardrobe-load-more-wrap" class="md:hidden pt-1"></div>
+              </div>
+
+              <!-- TAB B: OUTFITS (Outfit yêu thích + 15 Lookbook chuẩn) -->
+              <div id="workspace-panel-outfits" class="hidden space-y-6 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-lg font-bold text-[#514B5C]">Outfit yêu thích của bạn</h3>
+                    <span class="text-xs font-semibold text-[#686175]" id="saved-outfits-count">0 bộ đã lưu</span>
+                  </div>
+                  <div id="saved-outfits-container"></div>
+                </div>
+
+                <div class="pt-4 border-t border-[#E9E4EE]">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <h3 class="font-display text-lg font-bold text-[#514B5C]">15 Lookbook chuẩn DressUp</h3>
+                      <p class="text-xs text-[#686175]">Bộ sưu tập phối đồ chuẩn theo thời tiết & dịp sử dụng từ dữ liệu Lookbook.</p>
+                    </div>
+                  </div>
+                  <div id="lookbook-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+              </div>
+
+              <!-- TAB C: SHOP (Gợi ý mua sắm 25 món đồ thật) -->
+              <div id="workspace-panel-shop" class="hidden space-y-4 md:max-h-[820px] md:overflow-y-auto md:pr-1.5">
+                <div class="du-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-[#514B5C]">Gợi ý mua sắm hoàn thiện tủ đồ</h3>
+                    <p class="text-xs text-[#686175]">25 sản phẩm chọn lọc từ Shopee, TikTok Shop, Lazada giúp lấp đầy mảnh ghép còn thiếu.</p>
+                  </div>
+                  <select id="shop-category-filter" onchange="DressUpApp.renderShoppingGrid()" class="du-glass-well px-3 py-2 rounded-xl text-xs font-semibold text-[#514B5C]">
+                    <option value="Tất cả">Tất cả danh mục (25)</option>
+                    <option value="Áo">Áo (5)</option>
+                    <option value="Áo khoác">Áo khoác (5)</option>
+                    <option value="Váy">Váy / Đầm (5)</option>
+                    <option value="Giày dép">Giày dép (5)</option>
+                    <option value="Phụ kiện">Phụ kiện (5)</option>
+                  </select>
+                </div>
+                <div id="shopping-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: STICKY 6-LAYER MANNEQUIN BUILDER -->
+            <div id="mannequin-builder-panel" class="md:col-span-5 md:sticky md:top-24">
+              <div class="du-glass-panel p-4 sm:p-5 space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-baseline gap-2.5">
+                      <h3 class="font-display text-lg font-extrabold text-[#514B5C] whitespace-nowrap">Phối đồ ngay</h3>
+                      <span id="builder-formula-badge" class="text-[11px] font-semibold text-[#6D5698] whitespace-nowrap">Công thức 1</span>
+                    </div>
+                    <a href="#suggestions" onclick="DressUpApp.triggerBuilderSmartSuggest()" title="Gợi ý outfits thông minh" aria-label="Gợi ý outfits thông minh" class="du-glass-pill w-10 h-10 md:w-9 md:h-9 rounded-full bg-[#C7B8E5]/35 text-[#514B5C] hover:bg-[#C7B8E5]/60 flex items-center justify-center transition shrink-0">
+                      <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    </a>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-[11px] text-[#686175]">6 lớp Z-Index, đồng bộ eo</p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-tuck-tucked" onclick="DressUpApp.toggleTuckMode('tucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Sơ vin áo gọn vào cạp quần/váy">Sơ vin</button>
+                        <button id="mq-tuck-untucked" onclick="DressUpApp.toggleTuckMode('untucked')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Thả áo phủ tự nhiên ngoài cạp">Thả áo</button>
+                      </div>
+
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-mode-stand" onclick="DressUpApp.toggleDisplayMode('stand')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]" title="Khung ma-nơ-canh thợ may">Khung</button>
+                        <button id="mq-mode-flatlay" onclick="DressUpApp.toggleDisplayMode('flatlay')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175]" title="Xếp phẳng bộ đồ không khung">Flatlay</button>
+                      </div>
+
+                      <div class="du-glass-well inline-flex rounded-xl p-0.5 text-[11px] font-semibold">
+                        <button id="mq-gender-nu" onclick="DressUpApp.setMannequinGender('Nữ')" class="px-2.5 py-1.5 md:py-1 rounded-lg bg-white/90 shadow-sm text-[#514B5C]">Nữ</button>
+                        <button id="mq-gender-nam" onclick="DressUpApp.setMannequinGender('Nam')" class="px-2.5 py-1.5 md:py-1 rounded-lg text-[#686175] hover:text-[#514B5C]">Nam</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Interactive Mannequin Canvas -->
+                <div id="studio-mannequin-stage" class="mannequin-stage" style="max-width: 260px;"></div>
+
+                <!-- Live Outfit Validation & Color/Style Rules Pill -->
+                <div id="builder-validation-box" class="du-glass-well rounded-2xl p-3 text-xs space-y-1.5"></div>
+
+                <!-- "Đồ đã chọn" Tray -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-[#514B5C]">Đồ đã chọn (<span id="selected-items-count">0</span>)</span>
+                    <div class="flex items-center gap-3">
+                      <button onclick="DressUpApp.openMissingShopModal()" class="text-xs font-semibold text-[#9E435E] hover:underline inline-flex items-center gap-1">
+                        <i data-lucide="shopping-bag" class="w-3 h-3"></i> Gợi ý mua thêm
+                      </button>
+                      <button onclick="DressUpApp.clearBuilder()" class="text-xs font-semibold text-[#686175] hover:text-[#514B5C]">Xóa hết</button>
+                    </div>
+                  </div>
+                  <div id="selected-items-tray" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Primary Save Outfit Bar -->
+                <div class="pt-2 border-t border-[#E9E4EE] flex items-center gap-2.5">
+                  <button onclick="DressUpApp.randomizeOutfit()" class="du-btn-secondary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="shuffle" class="w-4 h-4 text-[#514B5C]"></i>
+                    Đổi ngẫu nhiên
+                  </button>
+                  <button onclick="DressUpApp.saveCurrentOutfit()" class="du-btn-primary flex-1 py-2.5 inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    Lưu outfit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. CHỢ ĐỒ DRESSUP (MARKETPLACE & EXCHANGE)                -->
+    <!-- ========================================================= -->
+    <section id="market" data-page-section="true" class="hidden py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Thời trang bền vững cho sinh viên Hà Nội</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Chợ đồ DressUp</h2>
+            <p class="text-sm text-[#686175] mt-1">Không còn dùng đến? Hãy để món đồ ấy tìm được chủ nhân mới!</p>
+          </div>
+          <button onclick="DressUpApp.openMarketPostModal()" class="du-btn-primary min-h-[44px] px-5 py-2.5 inline-flex items-center gap-2 self-start md:self-auto">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            Đăng món đồ
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sort / Filter Panel -->
+          <aside class="lg:col-span-3 lg:sticky lg:top-24 du-glass-panel p-4 sm:p-5 space-y-5">
+            <div>
+              <label class="block text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2">Tìm kiếm chợ đồ</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-[#686175] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="market-search-input" type="text" placeholder="Tìm hoodie, quần jean, váy..." oninput="DressUpApp.onMarketSearchInput()" class="du-glass-well w-full pl-9 pr-3 py-2 rounded-xl text-xs text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2.5">Danh mục món đồ</div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <button id="mkt-cat-all" onclick="DressUpApp.setMarketCategory('all')" class="px-2.5 py-1.5 rounded-xl bg-[#514B5C] text-[#FFF9F5] shadow-sm transition">Tất cả</button>
+                <button id="mkt-cat-ao" onclick="DressUpApp.setMarketCategory('Áo')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Áo</button>
+                <button id="mkt-cat-ao-khoac" onclick="DressUpApp.setMarketCategory('Áo khoác')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Áo khoác</button>
+                <button id="mkt-cat-quan" onclick="DressUpApp.setMarketCategory('Quần')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Quần</button>
+                <button id="mkt-cat-vay" onclick="DressUpApp.setMarketCategory('Váy')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Váy</button>
+                <button id="mkt-cat-giay-dep" onclick="DressUpApp.setMarketCategory('Giày dép')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Giày dép</button>
+                <button id="mkt-cat-phu-kien" onclick="DressUpApp.setMarketCategory('Phụ kiện')" class="du-glass-well px-2.5 py-1.5 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Phụ kiện</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2.5">Sắp xếp theo</div>
+              <div class="grid grid-cols-3 lg:grid-cols-1 gap-1.5 text-xs font-semibold">
+                <button id="mkt-sort-default" onclick="DressUpApp.setMarketSort('default')" class="text-left px-3 py-2 rounded-xl bg-[#514B5C] text-[#FFF9F5] shadow-sm transition">Mặc định</button>
+                <button id="mkt-sort-location" onclick="DressUpApp.setMarketSort('location')" class="du-glass-well text-left px-3 py-2 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Vị trí (Quận HN)</button>
+                <button id="mkt-sort-price" onclick="DressUpApp.setMarketSort('price')" class="du-glass-well text-left px-3 py-2 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Giá (0đ trước)</button>
+                <button id="mkt-sort-condition" onclick="DressUpApp.setMarketSort('condition')" class="du-glass-well text-left px-3 py-2 rounded-xl text-[#686175] hover:text-[#514B5C] transition">Tình trạng (% Mới)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-display font-bold uppercase tracking-wider text-[#686175] mb-2.5">Hình thức</div>
+              <div class="flex flex-wrap lg:flex-col gap-1.5 text-xs font-semibold">
+                <button onclick="DressUpApp.setMarketType('all')" id="mkt-type-all" class="text-left px-3 py-2 rounded-xl bg-[#EFA8B8]/40 text-[#3E3847] border border-white/85 shadow-sm font-bold">Tất cả tin đăng</button>
+                <button onclick="DressUpApp.setMarketType('thanh-ly')" id="mkt-type-thanh-ly" class="du-glass-well text-left px-3 py-2 rounded-xl text-[#686175]">Thanh lý giá rẻ</button>
+                <button onclick="DressUpApp.setMarketType('trao-doi')" id="mkt-type-trao-doi" class="du-glass-well text-left px-3 py-2 rounded-xl text-[#686175]">Trao đổi đồ</button>
+                <button onclick="DressUpApp.setMarketType('mien-phi')" id="mkt-type-mien-phi" class="text-left px-3 py-2 rounded-xl bg-[#B9DDCE]/35 text-[#2C5E4F] border border-white/75">Tặng miễn phí (0đ)</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Market Grid -->
+          <div class="lg:col-span-9">
+            <div id="market-toolbar" class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#686175]">
+              <span id="market-result-count" class="font-semibold">Đang hiển thị tin đăng</span>
+              <button id="market-reset-btn" onclick="DressUpApp.resetMarketFilters()" class="hidden px-3 py-1 rounded-lg bg-white/75 border border-[#E9E4EE] text-[#514B5C] font-semibold hover:bg-white transition">
+                Đặt lại bộ lọc
+              </button>
+            </div>
+            <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+            <div id="market-load-more-wrap" class="mt-7 flex flex-wrap items-center justify-center gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. ABOUT US (Dedicated Header Category #about-us)         -->
+    <!-- ========================================================= -->
+    <section id="about-us" data-page-section="true" class="hidden py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8 lg:space-y-10">
+
+        <!-- Block 1: Split Editorial Story + 3D Glass Wardrobe Moodboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div class="lg:col-span-7 du-glass-dark text-[#FFF9F5] rounded-3xl p-6 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <p class="text-xs font-display font-bold uppercase tracking-[0.14em] text-[#EFA8B8]">Về chúng mình - About us</p>
+              <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#FFF9F5]">Chào mừng bạn đến với DressUp!</h2>
+              <div id="about-us-paragraphs" class="space-y-3.5 text-sm sm:text-[15px] text-[#E9E4EE] leading-relaxed"></div>
+            </div>
+            <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-[#D8D1E2]">
+              <span class="font-display font-bold text-[#EFA8B8]">Your clothes, your style</span>
+              <span>Cộng đồng thời trang bền vững tại Hà Nội</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 du-glass-panel p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Tối giản tủ đồ - Tối đa phong cách</p>
+              <h3 class="font-display text-xl font-extrabold text-[#514B5C] mt-1">Khám phá lại những món đồ quen thuộc</h3>
+              <p class="text-xs sm:text-sm text-[#686175] mt-1.5 leading-relaxed">
+                Từ chiếc áo thun basic, quần jeans ống suông đến chiếc blazer hay váy nhẹ, mỗi món đồ sẵn có đều có thể kết hợp thành nhiều diện mạo mới mẻ.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/AO_001.png" alt="Áo thun dài tay" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/AK_001.png" alt="Áo blazer" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/QU_001.png" alt="Quần jeans" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/VA_004.png" alt="Váy liền" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/GI_001.png" alt="Giày thể thao" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="du-glass-well rounded-2xl p-2.5 h-24 flex items-center justify-center">
+                <img src="./assets/dressup/wardrobe_cutout/PK_002.png" alt="Túi đeo vai" loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="du-btn-primary flex-1 py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                Thử phối đồ ngay
+              </a>
+              <a href="#market" class="du-btn-secondary flex-1 py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="repeat" class="w-4 h-4 text-[#2C5E4F]"></i>
+                Ghé Chợ đồ
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: 3 Core Values -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="du-card du-card-interactive p-6 space-y-3">
+            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#EFA8B8]/35 text-[#3E3847] flex items-center justify-center">
+              <i data-lucide="shirt" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-base font-extrabold text-[#514B5C]">Tận dụng tủ đồ sẵn có</h3>
+            <p class="text-xs sm:text-sm text-[#686175] leading-relaxed">
+              Số hóa và sắp xếp gọn gàng từng món đồ giúp bạn dễ dàng hình dung cách kết hợp mới trên hình nộm trước khi mặc.
+            </p>
+          </div>
+
+          <div class="du-card du-card-interactive p-6 space-y-3">
+            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#B9DDCE]/50 text-[#2C5E4F] flex items-center justify-center">
+              <i data-lucide="leaf" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-base font-extrabold text-[#514B5C]">Thời trang bền vững & Tiết kiệm</h3>
+            <p class="text-xs sm:text-sm text-[#686175] leading-relaxed">
+              Hạn chế mua sắm dư thừa, đồng thời kéo dài vòng đời trang phục qua hoạt động thanh lý, trao đổi và tặng đồ 0đ tại Hà Nội.
+            </p>
+          </div>
+
+          <div class="du-card du-card-interactive p-6 space-y-3">
+            <div class="du-glass-pill w-10 h-10 rounded-xl bg-[#C7B8E5]/40 text-[#3E3847] flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-base font-extrabold text-[#514B5C]">Gắn kết cộng đồng sinh viên</h3>
+            <p class="text-xs sm:text-sm text-[#686175] leading-relaxed">
+              Tạo không gian giao lưu trực tiếp qua các buổi workshop phối đồ và Ngày hội Swap Day cuối tuần tại Cầu Giấy.
+            </p>
+          </div>
+        </div>
+
+        <!-- Block 3: Companion & Contact Strip -->
+        <div class="du-glass-panel p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+          <div class="space-y-1">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#9E435E]">Đối tượng hướng tới</p>
+            <h4 class="font-display text-sm sm:text-base font-extrabold text-[#514B5C]">Học sinh, sinh viên & Gen Z</h4>
+            <p class="text-xs text-[#686175]">Chọn đồ nhanh gọn cho lịch đi học, đi làm, đi chơi và các dịp đặc biệt.</p>
+          </div>
+          <div class="space-y-1 md:border-x md:border-[#E9E4EE]/80 md:px-6">
+            <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Điểm hẹn cộng đồng</p>
+            <h4 class="font-display text-sm sm:text-base font-extrabold text-[#514B5C]">Số 2 Phạm Văn Đồng, Cầu Giấy</h4>
+            <p class="text-xs text-[#686175]">Điểm tổ chức workshop và kết nối trao đổi quần áo trực tiếp tại Hà Nội.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center gap-2.5 md:justify-end">
+            <a href="#community" class="du-btn-primary px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              Tham gia hoạt động
+            </a>
+            <a href="mailto:dressup.service.vn@gmail.com" class="du-btn-secondary px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="mail" class="w-4 h-4 text-[#6D5698]"></i>
+              Liên hệ hợp tác
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. CUSTOMER REVIEWS & ACTIVITY REGISTRATION (#community)  -->
+    <!-- ========================================================= -->
+    <section id="community" data-page-section="true" class="hidden py-10 lg:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+
+        <!-- 6A. Đánh giá phản hồi từ khách hàng đã sử dụng -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#9E435E]">Phản hồi từ người dùng</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Đánh giá từ khách hàng đã trải nghiệm</h2>
+              <p class="text-sm text-[#686175] mt-1">Cảm nhận thực tế của học sinh, sinh viên sau khi dùng tủ đồ số và Chợ đồ DressUp.</p>
+            </div>
+            <div class="du-glass-pill px-4 py-2.5 rounded-2xl flex items-center gap-3 self-start md:self-auto">
+              <div class="flex items-center gap-1 text-[#9E435E]">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <span class="font-display text-base font-extrabold text-[#514B5C] tabular-nums" id="reviews-avg-score">4.8</span>
+                <span class="text-xs text-[#686175]">/ 5</span>
+              </div>
+              <span class="text-xs text-[#686175] border-l border-[#E9E4EE] pl-3 tabular-nums" id="reviews-total-count">14 đánh giá</span>
+              <button type="button" onclick="DressUpApp.toggleReviewForm()" class="text-xs font-display font-bold text-[#9E435E] hover:underline pl-1">
+                + Gửi đánh giá
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Interactive Review Submission Box -->
+          <div id="review-form-panel" class="hidden du-glass-panel p-5 sm:p-6 mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-base font-bold text-[#514B5C]">Chia sẻ trải nghiệm của bạn với DressUp</h3>
+              <button type="button" onclick="DressUpApp.toggleReviewForm(false)" class="text-xs font-semibold text-[#686175] hover:text-[#514B5C]">Đóng</button>
+            </div>
+            <form onsubmit="DressUpApp.submitCustomerReview(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Họ và tên *</label>
+                <input id="rev-name-input" type="text" required placeholder="VD: Hải Yến" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Trường / Khu vực</label>
+                <input id="rev-role-input" type="text" placeholder="VD: Sinh viên - ĐH Quốc gia HN" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Tính năng</label>
+                <select id="rev-feature-input" class="du-glass-well w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm text-[#514B5C]">
+                  <option value="Phối đồ 6 lớp">Phối đồ 6 lớp</option>
+                  <option value="Gợi ý theo thời tiết">Gợi ý thời tiết</option>
+                  <option value="Lookbook mẫu">Lookbook mẫu</option>
+                  <option value="Chợ đồ DressUp">Chợ đồ DressUp</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Mức hài lòng</label>
+                <select id="rev-rating-input" class="du-glass-well w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm text-[#514B5C]">
+                  <option value="5">5 / 5 sao</option>
+                  <option value="4">4 / 5 sao</option>
+                  <option value="3">3 / 5 sao</option>
+                </select>
+              </div>
+              <div class="sm:col-span-9">
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Nhận xét của bạn *</label>
+                <input id="rev-comment-input" type="text" required placeholder="Điều bạn thích nhất khi phối đồ hoặc trao đổi trên DressUp..." class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="submit" class="du-btn-primary w-full py-2.5">Đăng đánh giá</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+        </div>
+
+        <!-- 6B. Form đăng ký tham gia hoạt động liên quan đến DressUp -->
+        <div id="activities" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <p class="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#2C5E4F]">Hoạt động cộng đồng DressUp</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#514B5C] mt-1">Đăng ký tham gia sự kiện & workshop</h2>
+              <p class="text-sm text-[#686175] mt-1.5 leading-relaxed">
+                Gặp gỡ cộng đồng sinh viên yêu thích phối đồ bền vững, học cách tối giản tủ đồ và trực tiếp trao đổi quần áo cuối tuần tại Hà Nội.
+              </p>
+            </div>
+
+            <div id="activities-list" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-7 du-glass-panel p-5 sm:p-7">
+            <div class="mb-4">
+              <h3 class="font-display text-lg font-extrabold text-[#514B5C]">Form đăng ký tham gia hoạt động</h3>
+              <p class="text-xs text-[#686175] mt-0.5">Điền thông tin để DressUp giữ suất và gửi lịch hẹn chi tiết cho bạn.</p>
+            </div>
+
+            <form id="activity-reg-form" onsubmit="DressUpApp.submitActivityRegistration(event)" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-[#514B5C] mb-1">Họ và tên *</label>
+                  <input id="act-name-input" type="text" required placeholder="VD: Trần Minh Châu" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#514B5C] mb-1">Số điện thoại *</label>
+                  <input id="act-phone-input" type="tel" required placeholder="VD: 0987 654 321" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-[#514B5C] mb-1">Email nhận vé *</label>
+                  <input id="act-email-input" type="email" required placeholder="ban@sv.edu.vn" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#514B5C] mb-1">Hình thức tham gia</label>
+                  <select id="act-mode-input" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C]">
+                    <option value="Trực tiếp tại Hà Nội">Trực tiếp tại điểm hẹn Hà Nội</option>
+                    <option value="Tham gia Online">Tham gia Online qua Google Meet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Chọn hoạt động muốn tham gia *</label>
+                <select id="act-event-input" required class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C]"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#514B5C] mb-1">Món đồ dự kiến mang trao đổi / Ghi chú phong cách</label>
+                <textarea id="act-note-input" rows="2" placeholder="VD: Mình mang 2 áo sơ mi size M, muốn học cách phối đồ Minimalist đi thực tập..." class="du-glass-well w-full px-3.5 py-2 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none"></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs text-[#686175]">Miễn phí tham dự cho học sinh, sinh viên</span>
+                <button type="submit" class="du-btn-primary px-6 py-3 inline-flex items-center justify-center gap-2">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                  Đăng ký tham gia ngay
+                </button>
+              </div>
+            </form>
+
+            <div id="activity-reg-list" class="mt-4 space-y-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER (Balanced 4-Column Dark Glass Footer + Policies)   -->
+  <!-- ========================================================= -->
+  <footer id="footer-contact" class="bg-[#342F3D] text-[#E9E4EE] border-t border-white/15 pt-11 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] gap-8 lg:gap-9 items-start">
+
+        <!-- Column 1: Brand Summary & Contact Info -->
+        <div class="space-y-3.5">
+          <a href="#studio" class="inline-flex items-center group focus:outline-none">
+            <span class="inline-flex items-center justify-center bg-[#FFF9F5] rounded-2xl px-3.5 py-2 shadow-sm">
+              <img src="./assets/dressup/logo.png" alt="DressUp Logo" class="h-9 sm:h-10 w-auto object-contain" />
+            </span>
+          </a>
+          <p class="text-xs text-[#D8D1E2] leading-relaxed max-w-sm">
+            Tủ đồ điện tử giúp học sinh, sinh viên phối đồ 6 lớp, gợi ý outfit theo thời tiết và trao đổi quần áo bền vững.
+          </p>
+          <ul class="space-y-2 text-xs text-[#E9E4EE]">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#EFA8B8] shrink-0 mt-0.5"></i>
+              <span>Số 2, đường Phạm Văn Đồng, phường Cầu Giấy, Hà Nội</span>
+            </li>
+            <li>
+              <a href="tel:0868354469" class="inline-flex items-center gap-2.5 hover:text-[#EFA8B8] transition">
+                <i data-lucide="phone" class="w-4 h-4 text-[#B9DDCE] shrink-0"></i>
+                <span>Hotline: <strong class="font-semibold text-white tabular-nums">0868354469</strong> (08:30 - 20:00)</span>
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5 break-all">
+              <i data-lucide="mail" class="w-4 h-4 text-[#C7B8E5] shrink-0"></i>
+              <span>dressup.service.vn@gmail.com</span>
+            </li>
+            <li class="flex items-center gap-2.5 text-[#D8D1E2]">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#EFA8B8] shrink-0"></i>
+              <span>
+                <a href="https://www.facebook.com/profile.php?id=61597450033089&amp;mibextid=wwXIfr&amp;rdid=WgLjPMaTht5yXmNG&amp;share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CKNh8M4WQ%2F%3Fmibextid%3DwwXIfr#" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-4 hover:text-[#EFA8B8] transition">Facebook DressUp</a>
+                <span> - @dressup.vn</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Hệ thống tiện ích -->
+        <div class="space-y-3.5">
+          <h3 class="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white pb-2.5 border-b border-white/15">Hệ thống tiện ích</h3>
+          <ul class="space-y-3 text-xs">
+            <li>
+              <a href="#studio-wardrobe" onclick="DressUpApp.switchWorkspaceTab('items')" class="group flex items-start gap-2.5">
+                <i data-lucide="shirt" class="w-4 h-4 text-[#C7B8E5] shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">Tủ đồ & Phối đồ 6 lớp</div>
+                  <div class="text-[11px] text-[#BFB6CD]">Quản lý & thử đồ trên hình nộm</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#suggestions" class="group flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#EFA8B8] shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">Gợi ý Outfit & Lookbook</div>
+                  <div class="text-[11px] text-[#BFB6CD]">15 bộ mẫu & lọc theo thời tiết</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#market" class="group flex items-start gap-2.5">
+                <i data-lucide="repeat" class="w-4 h-4 text-[#B9DDCE] shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">Chợ đồ DressUp</div>
+                  <div class="text-[11px] text-[#BFB6CD]">Thanh lý, trao đổi & tặng 0đ</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#community" class="group flex items-start gap-2.5">
+                <i data-lucide="users" class="w-4 h-4 text-[#EFA8B8] shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">Cộng đồng & Đánh giá</div>
+                  <div class="text-[11px] text-[#BFB6CD]">Trải nghiệm & đăng ký workshop</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Chính sách & Quy định -->
+        <div class="space-y-3.5">
+          <h3 class="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white pb-2.5 border-b border-white/15">Chính sách & Quy định</h3>
+          <ul class="space-y-3 text-xs">
+            <li>
+              <button type="button" onclick="DressUpApp.openPolicyModal('privacy')" class="text-left group">
+                <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">- Chính sách bảo mật & Dữ liệu</div>
+                <div class="text-[11px] text-[#BFB6CD] pl-2.5">Lưu trữ cục bộ & bảo vệ SĐT</div>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="DressUpApp.openPolicyModal('terms')" class="text-left group">
+                <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">- Điều khoản sử dụng nền tảng</div>
+                <div class="text-[11px] text-[#BFB6CD] pl-2.5">Quyền dùng & liên kết tham khảo</div>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="DressUpApp.openPolicyModal('market')" class="text-left group">
+                <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">- Quy định giao dịch Chợ đồ</div>
+                <div class="text-[11px] text-[#BFB6CD] pl-2.5">Minh bạch tình trạng & hẹn gặp</div>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="DressUpApp.openPolicyModal('community')" class="text-left group">
+                <div class="font-semibold text-[#F4F0F8] group-hover:text-[#EFA8B8] transition">- Quy định cộng đồng</div>
+                <div class="text-[11px] text-[#BFB6CD] pl-2.5">Giao tiếp văn minh & phản hồi</div>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Thông tin hỗ trợ & Góp ý ẩn danh -->
+        <div class="space-y-3.5">
+          <h3 class="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white pb-2.5 border-b border-white/15">Thông tin hỗ trợ</h3>
+          <dl class="space-y-2 text-xs text-[#D8D1E2]">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[#BFB6CD]">Nền tảng</dt>
+              <dd class="font-semibold text-white">DressUp Web</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[#BFB6CD]">Khu vực</dt>
+              <dd class="font-semibold text-white">Cầu Giấy, Hà Nội</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[#BFB6CD]">Giờ hỗ trợ</dt>
+              <dd class="font-semibold text-white">T2 - T7</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[#BFB6CD]">Phiên bản</dt>
+              <dd class="font-semibold text-white tabular-nums">2026</dd>
+            </div>
+          </dl>
+
+          <div class="pt-1.5 space-y-2.5">
+            <button type="button" onclick="DressUpApp.openFeedbackModal()" class="du-glass-dark-tile w-full px-3.5 py-2.5 rounded-xl text-xs font-display font-bold text-white inline-flex items-center justify-center gap-2 hover:border-[#EFA8B8]/60">
+              <i data-lucide="message-square" class="w-4 h-4 text-[#EFA8B8]"></i>
+              <span>Góp ý ẩn danh</span>
+            </button>
+            <a href="#about-us" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C7B8E5] hover:text-white transition">
+              <span>Về chúng mình (About us)</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Legal Bar -->
+      <div class="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-[#BFB6CD]">
+        <div>© 2026 DressUp - Your Digital Wardrobe. Bảo lưu mọi quyền.</div>
+        <div>Your clothes, your style - Phát triển vì cộng đồng thời trang bền vững tại Hà Nội.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: SIGN IN / SIGN UP                                -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập hoặc đăng ký" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 relative">
+      <button onclick="DressUpApp.closeModal('auth-modal')" aria-label="Đóng" class="du-glass-pill absolute top-3.5 right-3.5 z-10 w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Left Brand Panel -->
+      <div class="du-glass-dark hidden md:flex md:col-span-5 text-[#FFF9F5] p-6 flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10 space-y-2">
+          <div class="inline-flex bg-[#FFF9F5] rounded-2xl px-4 py-2.5 shadow-xs">
+            <img src="./assets/dressup/logo.png" alt="DressUp" class="h-10 w-auto object-contain" />
+          </div>
+          <p class="text-xs text-[#E9E4EE]">Tủ đồ thông minh cho thế hệ Gen Z</p>
+        </div>
+        <div class="relative z-10 my-4 grid grid-cols-2 gap-2">
+          <img src="./assets/dressup/wardrobe_cutout/AK_001.png" alt="Blazer" class="bg-white/95 rounded-xl p-2 h-24 w-full object-contain" />
+          <img src="./assets/dressup/wardrobe_cutout/QU_001.png" alt="Jeans" class="bg-white/95 rounded-xl p-2 h-24 w-full object-contain" />
+          <img src="./assets/dressup/wardrobe_cutout/VA_004.png" alt="Dress" class="bg-white/95 rounded-xl p-2 h-24 w-full object-contain" />
+          <img src="./assets/dressup/wardrobe_cutout/GI_001.png" alt="Sneaker" class="bg-white/95 rounded-xl p-2 h-24 w-full object-contain" />
+        </div>
+        <div class="relative z-10 text-xs text-[#E9E4EE] leading-relaxed">
+          Lưu tủ đồ cá nhân, đồng bộ hình nộm và kết nối chợ đồ sinh viên Hà Nội.
+        </div>
+      </div>
+
+      <!-- Right Form Card -->
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+        <div id="auth-context-banner" class="hidden mb-4 rounded-2xl border border-[#EFA8B8] bg-[#EFA8B8]/20 px-3.5 py-2.5 text-xs text-[#514B5C] flex items-start gap-2.5">
+          <i data-lucide="lock" class="w-4 h-4 text-[#9E435E] shrink-0 mt-0.5"></i>
+          <span id="auth-context-text" class="leading-relaxed font-medium">Vui lòng đăng nhập hoặc đăng ký tài khoản để tiếp tục đăng món đồ lên Chợ DressUp.</span>
+        </div>
+
+        <div class="flex gap-2 mb-4 bg-[#FFF9F5] border border-[#E9E4EE] p-1 rounded-xl w-fit">
+          <button type="button" id="auth-tab-signin" onclick="DressUpApp.switchAuthMode('signin')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold bg-white shadow-2xs text-[#514B5C]">Đăng nhập</button>
+          <button type="button" id="auth-tab-signup" onclick="DressUpApp.switchAuthMode('signup')" class="px-4 py-1.5 rounded-lg text-xs font-display font-bold text-[#686175]">Đăng ký</button>
+        </div>
+
+        <h3 id="auth-heading" class="font-display text-2xl font-extrabold text-[#514B5C] mb-1">Đăng nhập</h3>
+        <p id="auth-subtext" class="text-xs text-[#686175] mb-5">Khám phá tủ đồ điện tử và đăng bán trên Chợ đồ DressUp.</p>
+
+        <div id="auth-error-box" class="hidden mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 font-medium"></div>
+
+        <form id="auth-form" onsubmit="DressUpApp.submitAuth(event)" class="space-y-3">
+          <div id="auth-name-wrap" class="hidden">
+            <label for="auth-name-input" class="block text-xs font-bold text-[#514B5C] mb-1">Tên hiển thị *</label>
+            <input id="auth-name-input" type="text" placeholder="VD: Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+          </div>
+          <div>
+            <label for="auth-email-input" class="block text-xs font-bold text-[#514B5C] mb-1">Email *</label>
+            <input id="auth-email-input" type="email" required value="tester@dressup.vn" placeholder="tester@dressup.vn" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="auth-pass-input" class="block text-xs font-bold text-[#514B5C]">Mật khẩu *</label>
+              <button id="auth-forgot-btn" type="button" onclick="DressUpApp.showToast('Chế độ demo: bạn có thể dùng tài khoản Tester (tester@dressup.vn / 123456) hoặc đăng ký tài khoản mới.', 'info')" class="text-[11px] font-semibold text-[#9E435E] hover:underline">Quên mật khẩu?</button>
+            </div>
+            <div class="relative">
+              <input id="auth-pass-input" type="password" required minlength="6" value="123456" placeholder="Tối thiểu 6 ký tự" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+              <button type="button" onclick="DressUpApp.toggleAuthPassVisibility()" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#686175] hover:text-[#514B5C]">
+                <i id="auth-pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div id="auth-confirm-wrap" class="hidden">
+            <label for="auth-confirm-input" class="block text-xs font-bold text-[#514B5C] mb-1">Xác nhận mật khẩu *</label>
+            <input id="auth-confirm-input" type="password" placeholder="Nhập lại mật khẩu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm focus:border-[#EFA8B8] focus:outline-none" />
+          </div>
+          <button type="submit" id="auth-submit-btn" class="du-btn-primary w-full py-3 mt-1">Đăng nhập</button>
+        </form>
+
+        <div id="auth-footer-switch" class="mt-4 text-center text-xs text-[#686175]">
+          Chưa có tài khoản?
+          <button type="button" onclick="DressUpApp.switchAuthMode('signup')" class="font-bold text-[#9E435E] hover:underline">Đăng ký tài khoản mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: PROFILE PAGE                                     -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" role="dialog" aria-modal="true" aria-label="Trang cá nhân" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button onclick="DressUpApp.closeModal('profile-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-4 pb-5 border-b border-[#E9E4EE]">
+        <div class="w-16 h-16 rounded-full bg-[#514B5C] text-[#FFF9F5] flex items-center justify-center font-display text-2xl font-extrabold" id="profile-avatar-initial">D</div>
+        <div>
+          <h3 class="font-display text-xl font-extrabold text-[#514B5C]" id="profile-user-name">Bạn trẻ DressUp</h3>
+          <p class="text-xs text-[#686175]" id="profile-user-email">sinhvien@dressup.vn</p>
+        </div>
+        <button onclick="DressUpApp.logoutUser()" class="ml-auto px-3 py-1.5 rounded-xl border border-[#E9E4EE] text-xs font-semibold text-[#686175] hover:text-red-600">Đăng xuất</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 my-4">
+        <button onclick="DressUpApp.switchProfileTab('mannequin')" id="prof-tab-mannequin" class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#514B5C] text-[#FFF9F5]">Edit hình nộm</button>
+        <button onclick="DressUpApp.switchProfileTab('posts')" id="prof-tab-posts" class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#FFF9F5] text-[#686175]">Sản phẩm đã đăng</button>
+        <button onclick="DressUpApp.switchProfileTab('password')" id="prof-tab-password" class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-[#FFF9F5] text-[#686175]">Đổi mật khẩu</button>
+      </div>
+
+      <div id="prof-panel-mannequin" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div class="bg-[#FFF9F5] rounded-2xl p-4 border border-[#E9E4EE]">
+            <div id="profile-mannequin-preview" class="mannequin-stage mannequin-hero-mini" style="max-width: 190px;"></div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-[#514B5C] mb-2">Dáng khung treo mặc định</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="DressUpApp.setMannequinGender('Nữ')" class="du-btn-secondary py-2 text-xs">Khung Nữ</button>
+                <button onclick="DressUpApp.setMannequinGender('Nam')" class="du-btn-secondary py-2 text-xs">Khung Nam</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#514B5C] mb-2">Chất liệu khung ma-nơ-canh</label>
+              <div class="flex gap-2.5">
+                <button onclick="DressUpApp.setMannequinTone('#514B5C')" class="w-9 h-9 rounded-full border-2 border-[#E9E4EE] shadow-xs" style="background:#514B5C" title="Nhung Tím Khói (Muted Plum)"></button>
+                <button onclick="DressUpApp.setMannequinTone('#2F2620')" class="w-9 h-9 rounded-full border-2 border-[#E9E4EE] shadow-xs" style="background:#2F2620" title="Nâu Espresso"></button>
+                <button onclick="DressUpApp.setMannequinTone('#EFE8DC')" class="w-9 h-9 rounded-full border-2 border-[#E9E4EE] shadow-xs" style="background:#EFE8DC" title="Vải Linen Kem Ấm"></button>
+                <button onclick="DressUpApp.setMannequinTone('#8E849F')" class="w-9 h-9 rounded-full border-2 border-[#E9E4EE] shadow-xs" style="background:#8E849F" title="Tím Lavender Khói"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="prof-panel-posts" class="hidden space-y-3">
+        <div id="profile-posted-list" class="space-y-2.5"></div>
+      </div>
+
+      <div id="prof-panel-password" class="hidden">
+        <form onsubmit="DressUpApp.submitPasswordChange(event)" class="space-y-3 max-w-md">
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Mật khẩu hiện tại</label>
+            <input id="prof-old-pass-input" type="password" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Mật khẩu mới</label>
+            <input id="prof-new-pass-input" type="password" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E9E4EE] text-sm" />
+          </div>
+          <button type="submit" class="du-btn-primary px-5 py-2.5">Xác nhận đổi mật khẩu</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: ADD / EDIT WARDROBE ITEM (+ Thêm vào tủ đồ)      -->
+  <!-- ========================================================= -->
+  <div id="item-modal" role="dialog" aria-modal="true" aria-labelledby="item-modal-title" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button onclick="DressUpApp.closeModal('item-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="item-modal-title" class="font-display text-xl font-extrabold text-[#514B5C] mb-1">Thêm vào tủ đồ</h3>
+      <p class="text-xs text-[#686175] mb-4">Tải ảnh quần áo để lưu vào tủ đồ cá nhân của bạn.</p>
+
+      <form onsubmit="DressUpApp.submitWardrobeItem(event)" class="space-y-3.5">
+        <input type="hidden" id="item-edit-id" value="" />
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Tải ảnh lên *</label>
+          <div class="flex items-center gap-3">
+            <img id="item-preview-thumb" src="./assets/dressup/favicon.png" alt="Preview" class="hidden w-16 h-16 rounded-xl object-contain bg-[#FFF9F5] border border-[#E9E4EE]" />
+            <input id="item-file-input" type="file" accept="image/*" onchange="DressUpApp.handleItemImageUpload(event)" class="text-xs text-[#686175] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border file:border-[#E9E4EE] file:text-xs file:font-bold file:bg-[#FFF9F5] file:text-[#514B5C] hover:file:bg-[#E9E4EE]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Tên món đồ *</label>
+          <input id="item-name-input" type="text" placeholder="VD: Áo sơ mi trắng dáng rộng" class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Danh mục *</label>
+            <select id="item-cat-input" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm">
+              <option value="">-- Chọn danh mục --</option>
+              <option value="Áo">Áo</option>
+              <option value="Áo khoác">Áo khoác</option>
+              <option value="Quần">Quần</option>
+              <option value="Váy">Váy / Chân váy</option>
+              <option value="Giày dép">Giày dép</option>
+              <option value="Phụ kiện">Phụ kiện</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Màu sắc</label>
+            <select id="item-color-input" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm">
+              <option value="Trắng">Trắng (Trung tính)</option>
+              <option value="Đen">Đen (Trung tính)</option>
+              <option value="Xám">Xám (Trung tính)</option>
+              <option value="Be/Kem">Be / Kem (Trung tính)</option>
+              <option value="Nâu">Nâu (Trung tính)</option>
+              <option value="Xanh dương">Xanh dương (Cơ bản)</option>
+              <option value="Hồng nhạt">Hồng nhạt (Cơ bản)</option>
+              <option value="Đỏ">Đỏ (Nổi bật)</option>
+              <option value="Họa tiết">Họa tiết (Kẻ / Hoa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Giới tính</label>
+            <select id="item-gender-input" class="w-full px-2.5 py-2 rounded-xl border border-[#E9E4EE] text-xs">
+              <option value="Unisex">Unisex</option>
+              <option value="Nữ">Nữ</option>
+              <option value="Nam">Nam</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Thời tiết</label>
+            <select id="item-weather-input" class="w-full px-2.5 py-2 rounded-xl border border-[#E9E4EE] text-xs">
+              <option value="Quanh năm">Quanh năm</option>
+              <option value="Nóng">Nóng</option>
+              <option value="Mát">Mát</option>
+              <option value="Lạnh">Lạnh</option>
+              <option value="Mưa">Mưa</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Phong cách</label>
+            <select id="item-style-input" class="w-full px-2.5 py-2 rounded-xl border border-[#E9E4EE] text-xs">
+              <option value="Minimalist">Minimalist</option>
+              <option value="Năng động">Năng động</option>
+              <option value="Công sở">Công sở</option>
+              <option value="Streetwear">Streetwear</option>
+              <option value="Vintage">Vintage</option>
+              <option value="Nữ tính">Nữ tính</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Dịp sử dụng</label>
+          <input id="item-occasion-input" type="text" value="Đi học, Đi chơi, Đi làm" class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="DressUpApp.closeModal('item-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
+          <button type="submit" class="du-btn-primary px-5 py-2.5">Thêm vào tủ đồ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: POST TO CHỢ ĐỒ DRESSUP                           -->
+  <!-- ========================================================= -->
+  <div id="market-post-modal" role="dialog" aria-modal="true" aria-label="Đăng món đồ lên Chợ DressUp" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button onclick="DressUpApp.closeModal('market-post-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 class="font-display text-xl font-extrabold text-[#514B5C] mb-1">Đăng món đồ lên Chợ DressUp</h3>
+      <p class="text-xs text-[#686175] mb-4">Thanh lý giá rẻ, trao đổi ngang giá hoặc tặng miễn phí 0đ cho cộng đồng sinh viên.</p>
+
+      <form onsubmit="DressUpApp.submitMarketPost(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Ảnh món đồ *</label>
+          <input id="mkt-file-input" type="file" accept="image/*" onchange="DressUpApp.handleMarketImageUpload(event)" class="text-xs text-[#686175] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border file:border-[#E9E4EE] file:text-xs file:font-bold file:bg-[#FFF9F5] file:text-[#514B5C]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Tiêu đề bài đăng *</label>
+          <input id="mkt-title-input" type="text" placeholder="VD: Pass áo cardigan be mới 90%" class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Hình thức</label>
+            <select id="mkt-type-input" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm" onchange="DressUpApp.toggleMarketPriceField()">
+              <option value="thanh-ly">Thanh lý</option>
+              <option value="trao-doi">Trao đổi</option>
+              <option value="mien-phi">Tặng miễn phí (0đ)</option>
+            </select>
+          </div>
+          <div id="mkt-price-wrap">
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Giá mong muốn (VNĐ)</label>
+            <input id="mkt-price-input" type="number" value="60000" min="0" step="5000" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Khu vực (Quận Hà Nội)</label>
+            <select id="mkt-district-input" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm">
+              <option value="Cầu Giấy">Cầu Giấy</option>
+              <option value="Đống Đa">Đống Đa</option>
+              <option value="Hai Bà Trưng">Hai Bà Trưng</option>
+              <option value="Thanh Xuân">Thanh Xuân</option>
+              <option value="Ba Đình">Ba Đình</option>
+              <option value="Hà Đông">Hà Đông</option>
+              <option value="Hoàng Mai">Hoàng Mai</option>
+              <option value="Nam Từ Liêm">Nam Từ Liêm</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#514B5C] mb-1">Độ mới (%)</label>
+            <input id="mkt-cond-input" type="number" value="90" min="50" max="100" class="w-full px-3 py-2 rounded-xl border border-[#E9E4EE] text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Số điện thoại liên hệ (10 số) *</label>
+          <input id="mkt-phone-input" type="tel" pattern="^0[2389][0-9]{8}$" placeholder="VD: 0912345678" class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm tabular-nums" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Mô tả chi tiết</label>
+          <textarea id="mkt-desc-input" rows="2" placeholder="Size, số đo, tình trạng món đồ..." class="w-full px-3.5 py-2 rounded-xl border border-[#E9E4EE] text-sm"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="DressUpApp.closeModal('market-post-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
+          <button type="submit" class="du-btn-primary px-5 py-2.5">Đăng ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: MARKET DETAIL & EXCHANGE REQUEST                 -->
+  <!-- ========================================================= -->
+  <div id="market-detail-modal" role="dialog" aria-modal="true" aria-label="Chi tiết món đồ Chợ DressUp" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="market-detail-content" class="du-glass-modal rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 relative"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 6: MISSING ITEM SHOPPING SUGGESTIONS MODAL          -->
+  <!-- ========================================================= -->
+  <div id="missing-shop-modal" role="dialog" aria-modal="true" aria-label="Gợi ý mua sắm hoàn thiện outfit" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 relative">
+      <button onclick="DressUpApp.closeModal('missing-shop-modal')" aria-label="Đóng" class="absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-[#FFF9F5] hover:bg-[#E9E4EE] flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 class="font-display text-xl font-extrabold text-[#514B5C]">Gợi ý mua sắm hoàn thiện outfit</h3>
+      <p class="text-xs text-[#686175] mt-1 mb-4" id="missing-shop-subtitle">Đề xuất sản phẩm khớp với màu sắc và phong cách bộ đồ bạn đang phối.</p>
+      <div id="missing-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 7: CONFIRMATION DIALOG (Exact DOCX Table 15)        -->
+  <!-- ========================================================= -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-message" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-2xl w-full max-w-sm p-6 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-[#EFA8B8]/25 text-[#514B5C] mx-auto flex items-center justify-center">
+        <i data-lucide="alert-circle" class="w-6 h-6"></i>
+      </div>
+      <p id="confirm-modal-message" class="text-sm font-semibold text-[#514B5C]"></p>
+      <div class="flex gap-2.5 justify-center pt-1">
+        <button onclick="DressUpApp.resolveConfirm(false)" class="du-btn-secondary flex-1 py-2.5">Hủy</button>
+        <button onclick="DressUpApp.resolveConfirm(true)" class="du-btn-primary flex-1 py-2.5">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING MARKET CHAT BOX (Direct Seller Chat)             -->
+  <!-- ========================================================= -->
+  <div id="market-chat-box" role="dialog" aria-label="Nhắn tin với người đăng bài" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-[370px] z-50 du-glass-modal rounded-3xl overflow-hidden flex flex-col max-h-[78vh]">
+    <div class="px-4 py-3 bg-[#514B5C] text-[#FFF9F5] flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="mkt-chat-thumb" src="./assets/dressup/market/mkt-01.jpg" alt="" class="w-10 h-10 rounded-xl object-cover border border-white/25 shrink-0" />
+        <div class="min-w-0">
+          <div id="mkt-chat-title" class="font-display text-xs font-bold truncate">Trao đổi sản phẩm</div>
+          <div id="mkt-chat-phone" class="text-[11px] text-[#E9E4EE] tabular-nums">SĐT: 0912345678</div>
+        </div>
+      </div>
+      <button type="button" onclick="DressUpApp.closeMarketChat()" aria-label="Đóng chat" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[#FFF9F5] shrink-0 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="mkt-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-[#FFF9F5]/60 min-h-[220px] max-h-[320px]"></div>
+
+    <div class="px-3 pt-2 pb-1 flex flex-wrap gap-1.5 border-t border-white/75 bg-white/60">
+      <button type="button" onclick="DressUpApp.sendQuickMarketChat('Món này còn không ạ?')" class="du-glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#514B5C] hover:border-[#EFA8B8] transition">Món này còn không?</button>
+      <button type="button" onclick="DressUpApp.sendQuickMarketChat('Mình muốn xem thêm số đo và hẹn lấy trực tiếp nhé')" class="du-glass-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#514B5C] hover:border-[#EFA8B8] transition">Hẹn lấy trực tiếp</button>
+    </div>
+
+    <form onsubmit="DressUpApp.submitMarketChat(event)" class="p-3 bg-white/80 border-t border-white/85 flex items-center gap-2">
+      <input id="mkt-chat-input" type="text" required placeholder="Nhập tin nhắn cho người bán..." class="du-glass-well flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none" />
+      <button type="submit" class="du-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1 shrink-0">
+        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        Gửi
+      </button>
+    </form>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 8: POLICY & LEGAL TERMS READER                      -->
+  <!-- ========================================================= -->
+  <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative space-y-4">
+      <button onclick="DressUpApp.closeModal('policy-modal')" aria-label="Đóng" class="du-glass-pill absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div>
+        <p class="text-[11px] font-display font-bold uppercase tracking-[0.12em] text-[#6D5698]">Chính sách & Quy định DressUp</p>
+        <h3 id="policy-modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-[#514B5C] mt-1">Chính sách bảo mật</h3>
+        <p id="policy-modal-updated" class="text-xs text-[#686175] mt-0.5">Cập nhật lần cuối: 12/2026</p>
+      </div>
+      <div id="policy-modal-body" class="du-glass-well rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-[#514B5C] leading-relaxed"></div>
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="DressUpApp.closeModal('policy-modal')" class="du-btn-primary px-5 py-2.5 text-xs">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 9: ANONYMOUS FEEDBACK (Góp ý ẩn danh)               -->
+  <!-- ========================================================= -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-label="Góp ý ẩn danh" data-modal-backdrop="true" class="hidden fixed inset-0 z-50 bg-[#514B5C]/40 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="du-glass-modal rounded-3xl w-full max-w-md p-6 sm:p-7 relative space-y-4">
+      <button onclick="DressUpApp.closeModal('feedback-modal')" aria-label="Đóng" class="du-glass-pill absolute top-3.5 right-3.5 w-10 h-10 sm:w-9 sm:h-9 rounded-full hover:bg-white flex items-center justify-center text-[#514B5C]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div>
+        <p class="text-[11px] font-display font-bold uppercase tracking-[0.12em] text-[#9E435E]">Lắng nghe cải thiện</p>
+        <h3 class="font-display text-xl font-extrabold text-[#514B5C] mt-0.5">Góp ý ẩn danh</h3>
+        <p class="text-xs text-[#686175] mt-1">Ý kiến của bạn giúp đội ngũ DressUp hoàn thiện trải nghiệm phối đồ và Chợ đồ tốt hơn. Thông tin được gửi hoàn toàn ẩn danh.</p>
+      </div>
+      <form onsubmit="DressUpApp.submitAnonymousFeedback(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Chủ đề góp ý</label>
+          <select id="fb-topic-input" class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C]">
+            <option value="Giao diện & Trải nghiệm">Giao diện & Trải nghiệm</option>
+            <option value="Tính năng phối đồ 6 lớp">Tính năng phối đồ 6 lớp</option>
+            <option value="Chợ đồ & Giao dịch">Chợ đồ & Giao dịch</option>
+            <option value="Báo lỗi kỹ thuật">Báo lỗi kỹ thuật</option>
+            <option value="Đề xuất tính năng mới">Đề xuất tính năng mới</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#514B5C] mb-1">Nội dung góp ý *</label>
+          <textarea id="fb-message-input" rows="4" required placeholder="Nhập chia sẻ hoặc đề xuất của bạn..." class="du-glass-well w-full px-3.5 py-2.5 rounded-xl text-sm text-[#514B5C] focus:border-[#EFA8B8] focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-1">
+          <button type="button" onclick="DressUpApp.closeModal('feedback-modal')" class="du-btn-secondary px-4 py-2.5">Hủy</button>
+          <button type="submit" class="du-btn-primary px-5 py-2.5">Gửi góp ý</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Core Scripts -->
+  <script src="./js/dressup_data.js?v=21"></script>
+  <script src="./js/dressup_engine.js"></script>
+  <script src="./js/dressup_app.js?v=21"></script>
+</body>
+</html>
